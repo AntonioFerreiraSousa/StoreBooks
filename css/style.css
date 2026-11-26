@@ -1,0 +1,30 @@
+/* Áreas nomeadas do CSS Grid, tema escuro do Bootstrap e acessibilidade */
+:root{color-scheme:dark}
+[data-bs-theme=dark]{--bs-body-bg:#0b1220;--bs-body-color:#e2e8f0;--bs-border-color:#26334f}
+.modal,.offcanvas{--bs-modal-bg:#111a2e;--bs-offcanvas-bg:#111a2e;--bs-modal-border-color:#26334f;--bs-offcanvas-border-color:#26334f}
+.toast{--bs-toast-bg:#1a2540;--bs-toast-color:#e2e8f0;--bs-toast-border-color:#3b82f6}
+
+.destaque-grid{display:grid;gap:1.5rem 2.5rem;grid-template-columns:1fr;
+  grid-template-areas:"imagem" "titulo" "descricao";}
+.area-imagem{grid-area:imagem}
+.area-titulo{grid-area:titulo}
+.area-descricao{grid-area:descricao}
+@media (min-width:768px){
+  .destaque-grid{grid-template-columns:minmax(220px,300px) 1fr;grid-template-rows:auto 1fr;
+    grid-template-areas:"imagem titulo" "imagem descricao";}
+}
+@media (min-width:1280px){.destaque-grid{grid-template-columns:340px 1fr}}
+
+.field{width:100%;border:1px solid #26334f;background:#0b1220;color:#e2e8f0;border-radius:.5rem;padding:.65rem .9rem;outline:none;transition:border-color .2s,box-shadow .2s}
+.field:focus{border-color:#3b82f6;box-shadow:0 0 0 3px rgba(59,130,246,.25)}
+.field::placeholder{color:#64748b}
+select.field option{background:#0b1220}
+
+.js-reveal{opacity:0}
+.navbar-toggler:focus{box-shadow:0 0 0 .2rem rgba(59,130,246,.5)}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+:focus-visible{outline:2px solid #60a5fa;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .js-reveal{opacity:1}
+}

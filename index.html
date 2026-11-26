@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StoreBooks | Livraria online</title>
+  <meta name="description" content="StoreBooks: livraria online fictícia com busca, filtros, carrinho e checkout simulado.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%98%3C/text%3E%3C/svg%3E">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="tailwind.config.js"></script>
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body id="topo" class="bg-night-900 font-body text-night-100 antialiased">
+
+  <!-- CABEÇALHO / NAVBAR -->
+  <header class="sticky-top border-b border-night-600 bg-night-950/95 shadow-book backdrop-blur">
+    <nav class="navbar navbar-expand-lg py-2" aria-label="Navegação principal">
+      <div class="container">
+        <a class="navbar-brand m-0 flex animate-fadeIn items-center gap-2 font-display text-2xl font-bold text-white" href="#topo">
+          <i class="bi bi-book-half text-azul-400"></i> StoreBooks
+        </a>
+        <div class="order-lg-last flex items-center gap-2 lg:hidden">
+          <button type="button" data-action="favs-only" class="relative rounded-full bg-night-700 px-3 py-2 text-white transition duration-150 hover:bg-night-600 active:scale-95" aria-label="Favoritos"><i class="bi bi-heart"></i></button>
+          <button type="button" class="relative rounded-full bg-azul-600 px-3 py-2 text-white transition duration-150 hover:bg-azul-500 active:scale-95" data-bs-toggle="offcanvas" data-bs-target="#cart" aria-label="Abrir carrinho"><i class="bi bi-bag"></i><span class="cart-count absolute -right-1 -top-1 grid h-5 w-5 place-items-center rounded-full bg-white text-xs font-semibold text-night-900">0</span></button>
+          <button class="navbar-toggler border-0 text-white" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menu"><i class="bi bi-list text-3xl"></i></button>
+        </div>
+        <div class="collapse navbar-collapse" id="menu">
+          <ul class="navbar-nav mx-lg-auto animate-fadeIn gap-lg-3 py-3 py-lg-0" style="animation-delay:.2s"><li class="nav-item"><a href="#destaque" class="inline-block px-1 py-2 lg:px-2 relative text-night-100/90 transition-colors duration-200 hover:text-azul-300 after:absolute after:-bottom-1 after:left-0 after:h-0.5 after:w-0 after:bg-azul-400 after:content-[''] hover:after:animate-underlineGrow">Destaque</a></li><li class="nav-item"><a href="#catalogo" class="inline-block px-1 py-2 lg:px-2 relative text-night-100/90 transition-colors duration-200 hover:text-azul-300 after:absolute after:-bottom-1 after:left-0 after:h-0.5 after:w-0 after:bg-azul-400 after:content-[''] hover:after:animate-underlineGrow">Catálogo</a></li><li class="nav-item"><a href="#categorias" class="inline-block px-1 py-2 lg:px-2 relative text-night-100/90 transition-colors duration-200 hover:text-azul-300 after:absolute after:-bottom-1 after:left-0 after:h-0.5 after:w-0 after:bg-azul-400 after:content-[''] hover:after:animate-underlineGrow">Categorias</a></li><li class="nav-item"><a href="#newsletter" class="inline-block px-1 py-2 lg:px-2 relative text-night-100/90 transition-colors duration-200 hover:text-azul-300 after:absolute after:-bottom-1 after:left-0 after:h-0.5 after:w-0 after:bg-azul-400 after:content-[''] hover:after:animate-underlineGrow">Newsletter</a></li></ul>
+          <div class="flex animate-fadeIn items-center gap-3 pb-3 pb-lg-0" style="animation-delay:.4s">
+            <form id="search-form" role="search" class="relative">
+              <label for="busca" class="sr-only">Buscar livros</label>
+              <input id="busca" type="search" autocomplete="off" placeholder="Buscar livros" class="w-40 rounded-full border border-night-500 bg-night-800 py-2 pl-4 pr-10 text-sm text-white placeholder-night-300 outline-none transition-all duration-500 ease-out focus:w-64 focus:border-azul-400 focus:bg-night-900 lg:w-36 lg:focus:w-64">
+              <button type="submit" aria-label="Buscar" class="absolute right-3 top-1/2 -translate-y-1/2 text-night-300 transition hover:text-azul-300 active:scale-90"><i class="bi bi-search"></i></button>
+            </form>
+            <button type="button" data-action="favs-only" class="relative hidden rounded-full bg-night-700 px-3 py-2 text-white transition duration-150 hover:bg-night-600 active:scale-95 lg:block" aria-label="Favoritos"><i class="bi bi-heart"></i><span id="fav-count" class="absolute -right-1 -top-1 hidden h-5 w-5 place-items-center rounded-full bg-azul-500 text-xs text-white">0</span></button>
+            <button type="button" class="relative hidden rounded-full bg-azul-600 px-3 py-2 text-white transition duration-150 hover:bg-azul-500 active:scale-95 lg:block" data-bs-toggle="offcanvas" data-bs-target="#cart" aria-label="Abrir carrinho"><i class="bi bi-bag"></i><span class="cart-count absolute -right-1 -top-1 grid h-5 w-5 place-items-center rounded-full bg-white text-xs font-semibold text-night-900">0</span></button>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO com foto real -->
+    <section class="relative overflow-hidden bg-night-950 pb-16 pt-10 text-white sm:pb-20 md:pt-16 lg:pb-28">
+      <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1600&q=70" alt="" data-hide class="absolute inset-0 h-full w-full object-cover opacity-25">
+      <div class="absolute inset-0 bg-gradient-to-b from-azul-700/30 via-night-950/70 to-night-900"></div>
+      <div class="container relative">
+        <div class="row align-items-center gy-5">
+          <div class="col-lg-6">
+            <h1 class="font-display text-4xl font-bold leading-tight sm:text-5xl xl:text-6xl">Livros para ler devagar e lembrar por muito tempo.</h1>
+            <p class="mt-4 max-w-xl text-base text-night-300 sm:text-lg">Clássicos, ciência, tecnologia e aventura. Frete grátis em compras acima de R$ 150.</p>
+            <div class="mt-6 flex flex-wrap gap-3">
+              <a href="#catalogo" class="rounded-lg bg-azul-600 px-6 py-3 font-semibold text-white transition duration-150 hover:bg-azul-500 active:scale-95">Ver catálogo</a>
+              <a href="#categorias" class="rounded-lg border border-night-500 px-6 py-3 font-semibold text-night-100 transition duration-150 hover:border-azul-400 hover:text-azul-300 active:scale-95">Explorar categorias</a>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div id="hero-covers" class="relative mx-auto h-72 max-w-md sm:h-96"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DESTAQUE: CSS GRID COM ÁREAS NOMEADAS -->
+    <section id="destaque" class="py-16 sm:py-20">
+      <div class="container">
+        <h2 class="mb-8 font-display text-3xl font-bold text-white sm:text-4xl">Destaque da semana</h2>
+        <div id="destaque-box"></div>
+      </div>
+    </section>
+
+    <!-- CATÁLOGO -->
+    <section id="catalogo" class="bg-night-950 py-16 sm:py-20">
+      <div class="container">
+        <div class="mb-6 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <h2 class="font-display text-3xl font-bold text-white sm:text-4xl">Catálogo</h2>
+            <p id="result-info" class="mt-1 text-sm text-night-300" role="status"></p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <label for="sort" class="sr-only">Ordenar</label>
+            <select id="sort" class="field !w-auto">
+              <option value="rel">Mais relevantes</option>
+              <option value="asc">Menor preço</option>
+              <option value="desc">Maior preço</option>
+              <option value="az">Título (A–Z)</option>
+              <option value="rating">Melhor avaliados</option>
+            </select>
+            <button type="button" id="fav-toggle" data-action="favs-only" class="rounded-lg border border-night-500 px-4 py-2.5 text-sm font-medium text-night-100 transition duration-150 hover:border-azul-400 hover:text-azul-300 active:scale-95"><i class="bi bi-heart me-1"></i>Favoritos</button>
+          </div>
+        </div>
+        <div id="chips" class="mb-8 flex flex-wrap gap-2"></div>
+        <div id="grid" class="grid grid-cols-1 gap-5 min-[480px]:grid-cols-2 md:grid-cols-3 md:gap-6 xl:grid-cols-4 2xl:gap-8"></div>
+        <div id="empty" class="hidden py-16 text-center">
+          <i class="bi bi-search text-4xl text-night-500"></i>
+          <p class="mt-3 text-lg text-night-100">Nenhum livro encontrado.</p>
+          <button type="button" data-action="clear-filters" class="mt-4 rounded-lg bg-azul-600 px-6 py-3 font-semibold text-white transition duration-150 hover:bg-azul-500 active:scale-95">Limpar filtros</button>
+        </div>
+        <div class="mt-10 text-center"><button type="button" id="more" data-action="more" class="rounded-lg border border-night-500 px-6 py-3 font-semibold text-night-100 transition duration-150 hover:border-azul-400 hover:text-azul-300 active:scale-95">Carregar mais livros</button></div>
+      </div>
+    </section>
+
+    <!-- CATEGORIAS (slide-in) -->
+    <section id="categorias" class="py-16 sm:py-20">
+      <div class="container">
+        <h2 class="mb-8 font-display text-3xl font-bold text-white sm:text-4xl">Navegue por categoria</h2>
+        <div id="cats" class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3"></div>
+      </div>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <section id="newsletter" class="bg-azul-700 py-14 text-white">
+      <div class="container">
+        <div class="row align-items-center gy-4">
+          <div class="col-lg-6">
+            <h2 class="font-display text-3xl font-bold">Receba novidades toda sexta</h2>
+            <p class="mt-2 text-white/80">Lançamentos e ofertas no seu e-mail. Use o cupom BLUE10 e ganhe 10% de desconto.</p>
+          </div>
+          <div class="col-lg-6">
+            <form id="news-form" class="flex flex-col gap-3 sm:flex-row" novalidate>
+              <label for="email" class="sr-only">Seu e-mail</label>
+              <input id="email" type="email" required placeholder="seu@email.com" class="w-full flex-1 rounded-lg border border-white/30 bg-night-950/40 px-4 py-3 text-white placeholder-white/60 outline-none transition-all duration-300 focus:border-white focus:bg-night-950/70">
+              <button type="submit" class="rounded-lg bg-night-950 px-6 py-3 font-semibold text-white transition duration-150 hover:bg-night-800 active:scale-95">Inscrever-se</button>
+            </form>
+            <p id="news-msg" class="mt-2 min-h-[1.25rem] text-sm text-white" role="status"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- RODAPÉ -->
+  <footer class="border-t border-night-600 bg-night-950 pb-6 pt-14 text-night-100">
+    <div class="container">
+      <div class="row gy-5">
+        <div class="col-md-4">
+          <a href="#topo" class="flex items-center gap-2 font-display text-2xl font-bold text-white"><i class="bi bi-book-half text-azul-400"></i> StoreBooks</a>
+          <p class="mt-3 max-w-xs text-sm text-night-300">Livraria online fictícia criada para fins didáticos.</p>
+          <div class="mt-4 flex gap-3"><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="grid h-11 w-11 place-items-center rounded-full border border-night-500 text-lg text-night-100 transition-colors duration-200 hover:border-azul-400 hover:bg-azul-600 hover:text-white hover:animate-spin"><i class="bi bi-instagram"></i></a><a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="grid h-11 w-11 place-items-center rounded-full border border-night-500 text-lg text-night-100 transition-colors duration-200 hover:border-azul-400 hover:bg-azul-600 hover:text-white hover:animate-pulseSocial"><i class="bi bi-facebook"></i></a><a href="https://x.com/" target="_blank" rel="noopener noreferrer" aria-label="X" class="grid h-11 w-11 place-items-center rounded-full border border-night-500 text-lg text-night-100 transition-colors duration-200 hover:border-azul-400 hover:bg-azul-600 hover:text-white hover:animate-spin"><i class="bi bi-twitter-x"></i></a><a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="grid h-11 w-11 place-items-center rounded-full border border-night-500 text-lg text-night-100 transition-colors duration-200 hover:border-azul-400 hover:bg-azul-600 hover:text-white hover:animate-pulseSocial"><i class="bi bi-youtube"></i></a></div>
+        </div>
+        <div class="col-6 col-md-4">
+          <h2 class="mb-3 font-display text-lg font-semibold text-white">Navegação</h2>
+          <ul class="list-unstyled m-0 text-sm"><li class="mb-2"><a href="#destaque" class="inline-block relative text-night-100/90 transition-colors duration-200 hover:text-azul-300 after:absolute after:-bottom-1 after:left-0 after:h-0.5 after:w-0 after:bg-azul-400 after:content-[''] hover:after:animate-underlineGrow">Destaque da semana</a></li><li class="mb-2"><a href="#catalogo" class="inline-block relative text-night-100/90 transition-colors duration-200 hover:text-azul-300 after:absolute after:-bottom-1 after:left-0 after:h-0.5 after:w-0 after:bg-azul-400 after:content-[''] hover:after:animate-underlineGrow">Catálogo</a></li><li class="mb-2"><a href="#categorias" class="inline-block relative text-night-100/90 transition-colors duration-200 hover:text-azul-300 after:absolute after:-bottom-1 after:left-0 after:h-0.5 after:w-0 after:bg-azul-400 after:content-[''] hover:after:animate-underlineGrow">Categorias</a></li><li class="mb-2"><a href="#topo" class="inline-block relative text-night-100/90 transition-colors duration-200 hover:text-azul-300 after:absolute after:-bottom-1 after:left-0 after:h-0.5 after:w-0 after:bg-azul-400 after:content-[''] hover:after:animate-underlineGrow">Voltar ao topo</a></li></ul>
+        </div>
+        <div class="col-6 col-md-4">
+          <h2 class="mb-3 font-display text-lg font-semibold text-white">Atendimento</h2>
+          <ul class="list-unstyled m-0 text-sm"><li class="mb-2"><a href="#" data-info="trocas" class="inline-block relative text-night-100/90 transition-colors duration-200 hover:text-azul-300 after:absolute after:-bottom-1 after:left-0 after:h-0.5 after:w-0 after:bg-azul-400 after:content-[''] hover:after:animate-underlineGrow">Trocas e devoluções</a></li><li class="mb-2"><a href="#" data-info="entrega" class="inline-block relative text-night-100/90 transition-colors duration-200 hover:text-azul-300 after:absolute after:-bottom-1 after:left-0 after:h-0.5 after:w-0 after:bg-azul-400 after:content-[''] hover:after:animate-underlineGrow">Prazos de entrega</a></li><li class="mb-2"><a href="#" data-info="faq" class="inline-block relative text-night-100/90 transition-colors duration-200 hover:text-azul-300 after:absolute after:-bottom-1 after:left-0 after:h-0.5 after:w-0 after:bg-azul-400 after:content-[''] hover:after:animate-underlineGrow">Perguntas frequentes</a></li><li class="mb-2"><a href="#" data-info="contato" class="inline-block relative text-night-100/90 transition-colors duration-200 hover:text-azul-300 after:absolute after:-bottom-1 after:left-0 after:h-0.5 after:w-0 after:bg-azul-400 after:content-[''] hover:after:animate-underlineGrow">Contato</a></li></ul>
+        </div>
+      </div>
+      <hr class="my-8 border-night-500 opacity-100">
+      <p class="m-0 text-center text-sm text-night-300">© 2026 StoreBooks. Projeto acadêmico, sem fins comerciais. Capas: Open Library.</p>
+    </div>
+  </footer>
+
+  <!-- CARRINHO -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="cart" aria-labelledby="cart-title">
+    <div class="offcanvas-header border-b border-night-600">
+      <h2 class="offcanvas-title font-display text-2xl font-bold text-white" id="cart-title">Seu carrinho</h2>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Fechar"></button>
+    </div>
+    <div class="offcanvas-body flex flex-col p-0">
+      <div id="cart-items" class="flex-1 overflow-auto p-4"></div>
+      <div id="cart-footer" class="border-t border-night-600 p-4">
+        <div class="mb-3">
+          <div class="mb-1 flex justify-between text-xs text-night-300"><span id="ship-msg"></span></div>
+          <div class="h-2 overflow-hidden rounded-full bg-night-700"><div id="ship-bar" class="h-full rounded-full bg-azul-500 transition-all duration-500" style="width:0"></div></div>
+        </div>
+        <form id="coupon-form" class="mb-3 flex gap-2">
+          <label for="coupon" class="sr-only">Cupom</label>
+          <input id="coupon" class="field" placeholder="Cupom (ex.: BLUE10)">
+          <button type="submit" class="shrink-0 rounded-lg border border-night-500 px-4 text-sm font-medium transition hover:border-azul-400 hover:text-azul-300 active:scale-95">Aplicar</button>
+        </form>
+        <dl class="mb-3 space-y-1 text-sm">
+          <div class="flex justify-between"><dt class="text-night-300">Subtotal</dt><dd id="t-sub" class="m-0"></dd></div>
+          <div class="flex justify-between"><dt class="text-night-300">Desconto</dt><dd id="t-disc" class="m-0"></dd></div>
+          <div class="flex justify-between"><dt class="text-night-300">Frete</dt><dd id="t-ship" class="m-0"></dd></div>
+          <div class="flex justify-between border-t border-night-600 pt-2 text-lg font-semibold text-white"><dt>Total</dt><dd id="t-total" class="m-0"></dd></div>
+        </dl>
+        <button type="button" id="checkout-btn" data-action="checkout" class="w-full rounded-lg bg-azul-600 px-6 py-3 font-semibold text-white transition duration-150 hover:bg-azul-500 active:scale-95 disabled:cursor-not-allowed disabled:opacity-40">Finalizar compra</button>
+        <button type="button" data-action="clear-cart" class="mt-2 w-full rounded-lg py-2 text-sm text-night-300 transition hover:text-azul-300 active:scale-95">Esvaziar carrinho</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: DETALHES -->
+  <div class="modal fade" id="qv" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable"><div class="modal-content"><div class="modal-header border-night-600"><h2 class="modal-title font-display text-2xl font-bold text-white" id="qv-title"></h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button></div><div class="modal-body" id="qv-body"></div></div></div></div>
+
+  <!-- MODAL: CHECKOUT -->
+  <div class="modal fade" id="checkout" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered modal-dialog-scrollable"><div class="modal-content"><div class="modal-header border-night-600"><h2 class="modal-title font-display text-2xl font-bold text-white">Finalizar compra</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button></div>
+    <div class="modal-body" id="checkout-body">
+      <form id="checkout-form" class="space-y-3" novalidate>
+        <div><label for="c-name" class="mb-1 block text-sm text-night-300">Nome completo</label><input id="c-name" class="field" required minlength="3" autocomplete="name"></div>
+        <div><label for="c-email" class="mb-1 block text-sm text-night-300">E-mail</label><input id="c-email" type="email" class="field" required autocomplete="email"></div>
+        <div class="row g-3">
+          <div class="col-5"><label for="c-cep" class="mb-1 block text-sm text-night-300">CEP</label><input id="c-cep" class="field" required inputmode="numeric" maxlength="9" placeholder="00000-000" pattern="\d{5}-?\d{3}"></div>
+          <div class="col-7"><label for="c-addr" class="mb-1 block text-sm text-night-300">Endereço</label><input id="c-addr" class="field" required autocomplete="street-address"></div>
+        </div>
+        <div><label for="c-pay" class="mb-1 block text-sm text-night-300">Pagamento</label><select id="c-pay" class="field"><option>Pix</option><option>Cartão de crédito</option><option>Boleto</option></select></div>
+        <p class="m-0 text-sm text-night-300">Total do pedido: <strong id="c-total" class="text-white"></strong></p>
+        <p id="c-error" class="m-0 hidden text-sm text-red-400" role="alert">Preencha todos os campos corretamente.</p>
+        <button type="submit" class="w-full rounded-lg bg-azul-600 px-6 py-3 font-semibold text-white transition duration-150 hover:bg-azul-500 active:scale-95">Confirmar pedido</button>
+      </form>
+    </div></div></div></div>
+
+  <!-- MODAL: INFORMAÇÕES -->
+  <div class="modal fade" id="info" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered modal-dialog-scrollable"><div class="modal-content"><div class="modal-header border-night-600"><h2 class="modal-title font-display text-2xl font-bold text-white" id="info-title"></h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button></div><div class="modal-body" id="info-body"></div></div></div></div>
+
+  <div id="toasts" class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index:2000"></div>
+
+  <button type="button" id="to-top" data-action="top" aria-label="Voltar ao topo" class="fixed bottom-4 left-4 z-40 grid h-11 w-11 place-items-center rounded-full bg-azul-600 text-white opacity-0 shadow-glow transition duration-300 pointer-events-none hover:bg-azul-500 active:scale-90"><i class="bi bi-arrow-up"></i></button>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

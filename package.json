@@ -1,0 +1,10 @@
+{
+  "name": "storebooks",
+  "version": "1.0.0",
+  "description": "StoreBooks - Loja online com CSS Grid, Tailwind, Bootstrap e animações",
+  "scripts": {
+    "build:css": "tailwindcss -i ./css/input.css -o ./css/output.css --minify"
+  },
+  "devDependencies": { "tailwindcss": "^3.4.17" },
+  "license": "MIT"
+}
