@@ -10,13 +10,8 @@ Página inicial da livraria fictícia **StoreBooks** com CSS Grid (áreas nomead
 - Checkout simulado com validação e número do pedido
 - Newsletter, contato, páginas de trocas/entrega/FAQ, redes sociais e botão voltar ao topo
 
-## Publicar no GitHub Pages
-1. Envie **todo o conteúdo desta pasta** para um repositório (o `index.html` fica na raiz).
-2. Em **Settings → Pages**, escolha *Deploy from a branch*, branch `main`, pasta `/ (root)`.
-3. Acesse `https://SEU-USUARIO.github.io/NOME-DO-REPOSITORIO/`.
+## Link no GitHub Pages
+1. Link do projeto publicado `https://antonioferreirasousa.github.io/StoreBooks/`.
 
 ## Estrutura
 - `index.html`, `tailwind.config.js` (tema e keyframes), `css/style.css`, `js/main.js`, `assets/covers/`
-
-## Tailwind via CLI (opcional)
-`npm install && npm run build:css` e troque o `<script>` do CDN por `<link href="css/output.css" rel="stylesheet">`.
